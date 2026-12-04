@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Restaurant Dashboard for FoodLoop — Manage surplus donations and respond to NGO food requests." />
+  <title>Restaurant Dashboard | FoodLoop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-protected-role="restaurant">
+  <!-- Header & Navigation Bar -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand" aria-label="FoodLoop Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+          </svg>
+        </span>
+        <span class="brand-text">Food<span class="brand-accent">Loop</span></span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        id="nav-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="donate.html" class="nav-link">Donate Food</a></li>
+          <li><a href="available-food.html" class="nav-link">Available Food</a></li>
+          <li><a href="request.html" class="nav-link">Request Food</a></li>
+          <li><a href="restaurant-dashboard.html" class="nav-link active" aria-current="page">Dashboard</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="protected-dashboard-content" hidden>
+    <!-- Restaurant Dashboard Banner -->
+    <section class="page-hero" aria-labelledby="restaurant-dash-heading">
+      <div class="container page-hero-row">
+        <div>
+          <span class="section-tag">Restaurant Portal</span>
+          <h1 id="restaurant-dash-heading" class="page-title">Restaurant Dashboard</h1>
+          <p class="page-subtitle">
+            Welcome, <strong id="auth-user-name">Restaurant Partner</strong> (<span id="auth-user-email"></span>). Manage surplus donations and review NGO food requests.
+          </p>
+        </div>
+        <div class="dashboard-hero-actions">
+          <a href="donate.html" class="btn btn-primary">+ Donate Food</a>
+          <button type="button" class="btn btn-outline" id="rest-refresh-btn">Refresh</button>
+          <button type="button" class="btn btn-outline btn-logout" id="logout-btn">Log Out</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="dashboard-section" aria-label="Restaurant Operations Overview">
+      <div class="container">
+        <div class="dashboard-meta-bar">
+          <p class="dashboard-source-note">
+            Signed in as <span class="recent-category-pill">Restaurant</span> — protected session connected to SQLite.
+          </p>
+          <span class="dashboard-updated-time" id="rest-last-updated">Last updated: --</span>
+        </div>
+
+        <!-- 4 Summary Statistics Cards -->
+        <div class="stats-grid dashboard-stats-grid">
+          <article class="stat-card dashboard-stat-card">
+            <div class="stat-value" id="rest-stat-donations">0</div>
+            <h2 class="stat-label">Total Donations</h2>
+            <p class="stat-desc">Food batches listed in your restaurant view.</p>
+          </article>
+          <article class="stat-card dashboard-stat-card">
+            <div class="stat-value" id="rest-stat-available">0</div>
+            <h2 class="stat-label">Available Batches</h2>
+            <p class="stat-desc">Non-expired food still open for NGOs.</p>
+          </article>
+          <article class="stat-card dashboard-stat-card">
+            <div class="stat-value" id="rest-stat-pending">0</div>
+            <h2 class="stat-label">Pending Requests</h2>
+            <p class="stat-desc">Requests awaiting restaurant approval.</p>
+          </article>
+          <article class="stat-card dashboard-stat-card">
+            <div class="stat-value" id="rest-stat-fulfilled">0</div>
+            <h2 class="stat-label">Accepted &amp; Completed</h2>
+            <p class="stat-desc">Requests approved or fulfilled.</p>
+          </article>
+        </div>
+
+        <div class="dashboard-two-col">
+          <!-- Incoming NGO Requests -->
+          <section class="dashboard-panel" aria-labelledby="rest-requests-heading">
+            <div class="panel-header">
+              <div>
+                <h2 id="rest-requests-heading">Incoming NGO Food Requests</h2>
+                <p class="panel-subtitle">Accept or reject pending requests from community NGOs</p>
+              </div>
+              <span class="panel-badge" id="rest-requests-badge">0 requests</span>
+            </div>
+            <div id="rest-requests-list" class="dashboard-records-list"></div>
+          </section>
+
+          <!-- Restaurant Food Donations -->
+          <section class="dashboard-panel" aria-labelledby="rest-donations-heading">
+            <div class="panel-header">
+              <div>
+                <h2 id="rest-donations-heading">Food Donations Inventory</h2>
+                <p class="panel-subtitle">Current surplus batches and remaining stock</p>
+              </div>
+              <a href="donate.html" class="panel-link">+ Add Donation</a>
+            </div>
+            <div id="rest-donations-list" class="dashboard-records-list"></div>
+          </section>
+        </div>
+
+        <div class="dashboard-two-col">
+          <!-- Expiry Alerts -->
+          <section class="dashboard-panel" aria-labelledby="rest-expiry-heading">
+            <div class="panel-header">
+              <div>
+                <h2 id="rest-expiry-heading">Expiry Alerts</h2>
+                <p class="panel-subtitle">Food batches expiring within the next 24 hours</p>
+              </div>
+              <span class="panel-badge alert-badge" id="rest-expiry-badge">0 urgent</span>
+            </div>
+            <div id="rest-expiry-list" class="expiry-alerts-list"></div>
+          </section>
+
+          <!-- Recent Activity -->
+          <section class="dashboard-panel" aria-labelledby="rest-activity-heading">
+            <div class="panel-header">
+              <div>
+                <h2 id="rest-activity-heading">Recent Activity</h2>
+                <p class="panel-subtitle">Latest donations, approvals, and pickups</p>
+              </div>
+            </div>
+            <div id="rest-activity-list" class="activity-timeline"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom-inner" style="padding: 1.5rem 1.25rem;">
+      <p>&copy; <span id="current-year">2026</span> FoodLoop — Restaurant Portal.</p>
+      <p class="footer-tagline">Zero Waste &bull; Nourished Communities</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

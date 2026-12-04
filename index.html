@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FoodLoop — A Food Redistribution System connecting surplus food donors with communities and NGOs to reduce waste and feed lives." />
+  <title>FoodLoop | Reduce Food Waste, Feed Lives</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header & Navigation Bar -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand" aria-label="FoodLoop Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+          </svg>
+        </span>
+        <span class="brand-text">Food<span class="brand-accent">Loop</span></span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        id="nav-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link active" aria-current="page">Home</a></li>
+          <li><a href="donate.html" class="nav-link">Donate Food</a></li>
+          <li><a href="available-food.html" class="nav-link">Available Food</a></li>
+          <li><a href="request.html" class="nav-link">Request Food</a></li>
+          <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+          <li class="nav-auth-item"><a href="login.html" class="nav-link nav-btn-login">Login</a></li>
+          <li class="nav-auth-item"><a href="register.html" class="nav-link nav-btn-register">Register</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            Smart Surplus Food Redistribution
+          </div>
+          <h1 id="hero-heading" class="hero-title">
+            Reduce Food Waste,<br />
+            <span class="text-gradient">Feed Lives</span>
+          </h1>
+          <p class="hero-subtitle">
+            FoodLoop bridges restaurants, events, and households with local shelters and NGOs.
+            Surplus meals are listed, prioritized by freshness, and matched to urgent community
+            requests before they go to waste.
+          </p>
+
+          <div class="hero-actions">
+            <a href="donate.html" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              Donate Food
+            </a>
+            <a href="available-food.html" class="btn btn-outline">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              Find Food
+            </a>
+          </div>
+
+          <div class="hero-highlights">
+            <div class="highlight-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Expiry-First Priority Matching</span>
+            </div>
+            <div class="highlight-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Fast Donor-to-NGO Coordination</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual Summary Card -->
+        <div class="hero-visual" aria-label="Live Redistribution Overview Preview">
+          <div class="visual-card">
+            <div class="visual-card-header">
+              <div>
+                <span class="visual-kicker">Priority Queue Snapshot</span>
+                <h2 class="visual-title">Fresh Surplus Ready for Pickup</h2>
+              </div>
+              <span class="status-pill">Active Loop</span>
+            </div>
+
+            <div class="sample-feed">
+              <article class="feed-item">
+                <div class="feed-icon feed-icon-urgent" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                </div>
+                <div class="feed-details">
+                  <h3>Cooked Rice &amp; Dal Trays</h3>
+                  <p>45 servings • GreenBowl Kitchen</p>
+                </div>
+                <span class="urgency-tag urgent">Expires in 2h</span>
+              </article>
+
+              <article class="feed-item">
+                <div class="feed-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L2 7l10 5 10-5-10-5Z" />
+                    <path d="m2 17 10 5 10-5" />
+                    <path d="m2 12 10 5 10-5" />
+                  </svg>
+                </div>
+                <div class="feed-details">
+                  <h3>Fresh Bakery Loaves</h3>
+                  <p>30 packs • Harvest Oven</p>
+                </div>
+                <span class="urgency-tag moderate">Expires in 6h</span>
+              </article>
+
+              <article class="feed-item">
+                <div class="feed-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </div>
+                <div class="feed-details">
+                  <h3>Seasonal Produce Boxes</h3>
+                  <p>22 kg • Campus Mart</p>
+                </div>
+                <span class="urgency-tag fresh">Expires in 14h</span>
+              </article>
+            </div>
+
+            <div class="visual-card-footer">
+              <span>Powered by DSA Priority &amp; Queue Matching</span>
+              <a href="dashboard.html" class="visual-link">View Dashboard &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Statistics Cards Section -->
+    <section class="stats-section" id="impact" aria-labelledby="stats-heading">
+      <div class="container">
+        <div class="section-header center">
+          <span class="section-tag">Community Impact</span>
+          <h2 id="stats-heading" class="section-title">Every Meal Rescued Counts</h2>
+          <p class="section-subtitle">
+            Tracking surplus food recovered and redistributed across partner kitchens, shelters, and volunteers.
+          </p>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+                <path d="M7 2v20" />
+                <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+              </svg>
+            </div>
+            <div class="stat-value" data-target="12480" data-suffix="+">12,480+</div>
+            <h3 class="stat-label">Meals Redistributed</h3>
+            <p class="stat-desc">Fresh surplus portions delivered safely to people in need.</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <div class="stat-value" data-target="185" data-suffix="+">185+</div>
+            <h3 class="stat-label">Active Food Donors</h3>
+            <p class="stat-desc">Restaurants, campus messes, bakeries, and event organizers.</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+              </svg>
+            </div>
+            <div class="stat-value" data-target="64" data-suffix="">64</div>
+            <h3 class="stat-label">Partner NGOs &amp; Shelters</h3>
+            <p class="stat-desc">Verified community kitchens receiving prioritized allocations.</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+              </svg>
+            </div>
+            <div class="stat-value" data-target="4820" data-suffix=" kg">4,820 kg</div>
+            <h3 class="stat-label">Food Waste Prevented</h3>
+            <p class="stat-desc">Edible food diverted away from landfills to local tables.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-section" id="how-it-works" aria-labelledby="how-heading">
+      <div class="container">
+        <div class="section-header center">
+          <span class="section-tag">How It Works</span>
+          <h2 id="how-heading" class="section-title">From Surplus to Served in Four Steps</h2>
+          <p class="section-subtitle">
+            Explore how donors, recipients, and FoodLoop's algorithmic matching work together smoothly.
+          </p>
+        </div>
+
+        <!-- Interactive Role Switcher -->
+        <div class="role-tabs" role="tablist" aria-label="Workflow View">
+          <button type="button" class="role-tab active" role="tab" aria-selected="true" data-role="overview">
+            Complete Workflow
+          </button>
+          <button type="button" class="role-tab" role="tab" aria-selected="false" data-role="donor">
+            For Donors
+          </button>
+          <button type="button" class="role-tab" role="tab" aria-selected="false" data-role="recipient">
+            For Recipients
+          </button>
+        </div>
+
+        <div class="steps-grid" id="steps-grid">
+          <article class="step-card" data-step="1">
+            <div class="step-top">
+              <span class="step-number">01</span>
+              <div class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="12" y1="18" x2="12" y2="12" />
+                  <line x1="9" y1="15" x2="15" y2="15" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="step-title" data-overview="Log Surplus Food" data-donor="Submit Donation Details" data-recipient="Browse Live Listings">
+              Log Surplus Food
+            </h3>
+            <p class="step-desc" data-overview="Donors record item type, quantity, pickup location, and safe consumption window via the Donate Food page." data-donor="Enter food name, servings count, pickup address, and expiry hours in under a minute." data-recipient="Check Available Food to see real-time donations sorted by freshness and remaining time.">
+              Donors record item type, quantity, pickup location, and safe consumption window via the Donate Food page.
+            </p>
+          </article>
+
+          <article class="step-card" data-step="2">
+            <div class="step-top">
+              <span class="step-number">02</span>
+              <div class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="8" y1="6" x2="21" y2="6" />
+                  <line x1="8" y1="12" x2="21" y2="12" />
+                  <line x1="8" y1="18" x2="21" y2="18" />
+                  <line x1="3" y1="6" x2="3.01" y2="6" />
+                  <line x1="3" y1="12" x2="3.01" y2="12" />
+                  <line x1="3" y1="18" x2="3.01" y2="18" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="step-title" data-overview="Prioritize by Expiry" data-donor="Urgent Stock Moves First" data-recipient="Submit Food Request">
+              Prioritize by Expiry
+            </h3>
+            <p class="step-desc" data-overview="Items closest to expiry are placed at the front using priority data structures so perishable food is rescued first." data-donor="Short-shelf-life meals automatically receive top priority to minimize spoilage risk." data-recipient="If a specific quantity is needed, submit a Request Food entry with urgency level.">
+              Items closest to expiry are placed at the front using priority data structures so perishable food is rescued first.
+            </p>
+          </article>
+
+          <article class="step-card" data-step="3">
+            <div class="step-top">
+              <span class="step-number">03</span>
+              <div class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="16 3 21 3 21 8" />
+                  <line x1="4" y1="20" x2="21" y2="3" />
+                  <polyline points="21 16 21 21 16 21" />
+                  <line x1="15" y1="15" x2="21" y2="21" />
+                  <line x1="4" y1="4" x2="9" y2="9" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="step-title" data-overview="Match Requests &amp; Supply" data-donor="Verified Recipient Match" data-recipient="Instant Allocation Match">
+              Match Requests &amp; Supply
+            </h3>
+            <p class="step-desc" data-overview="Incoming community requests are queued and paired efficiently with available food batches of matching quantity." data-donor="FoodLoop notifies you as soon as a verified NGO or shelter is matched to your batch." data-recipient="Queued requests are matched fairly with available donations based on urgency and portion size.">
+              Incoming community requests are queued and paired efficiently with available food batches of matching quantity.
+            </p>
+          </article>
+
+          <article class="step-card" data-step="4">
+            <div class="step-top">
+              <span class="step-number">04</span>
+              <div class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="step-title" data-overview="Pickup &amp; Track Impact" data-donor="Track Meals Saved" data-recipient="Confirm Safe Delivery">
+              Pickup &amp; Track Impact
+            </h3>
+            <p class="step-desc" data-overview="Food is picked up on time and the Dashboard updates inventory, fulfilled requests, and waste prevented." data-donor="Review completed pickups and total meals contributed right from the FoodLoop Dashboard." data-recipient="Confirm collection upon pickup so inventory and community impact statistics stay accurate.">
+              Food is picked up on time and the Dashboard updates inventory, fulfilled requests, and waste prevented.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action Banner -->
+    <section class="cta-section" aria-labelledby="cta-heading">
+      <div class="container">
+        <div class="cta-banner">
+          <div class="cta-content">
+            <h2 id="cta-heading">Ready to Share Surplus or Request Support?</h2>
+            <p>
+              Whether you have extra prepared meals or represent a local shelter, every entry helps close the loop on hunger.
+            </p>
+          </div>
+          <div class="cta-actions">
+            <a href="donate.html" class="btn btn-white">Donate Food</a>
+            <a href="request.html" class="btn btn-outline-white">Request Food</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Professional Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand footer-logo">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+          </span>
+          <span class="brand-text">Food<span class="brand-accent">Loop</span></span>
+        </a>
+        <p class="footer-desc">
+          A Food Redistribution System connecting surplus food sources with communities in need,
+          designed with clean web interfaces and Data Structures &amp; Algorithms in C.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Platform</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="donate.html">Donate Food</a></li>
+          <li><a href="available-food.html">Available Food</a></li>
+          <li><a href="request.html">Request Food</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Quick Sections</h3>
+        <ul class="footer-links">
+          <li><a href="#impact">Impact Statistics</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="donate.html">Become a Donor</a></li>
+          <li><a href="request.html">Partner as an NGO</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Project Info</h3>
+        <ul class="footer-meta">
+          <li><strong>System:</strong> Food Redistribution</li>
+          <li><strong>Frontend:</strong> HTML, CSS &amp; JavaScript</li>
+          <li><strong>Core Engine:</strong> C Data Structures</li>
+          <li><strong>Contact:</strong> support@foodloop.org</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; <span id="current-year">2026</span> FoodLoop — Food Redistribution System. All rights reserved.</p>
+        <p class="footer-tagline">Zero Waste &bull; Nourished Communities</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

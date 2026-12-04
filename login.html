@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Log in to FoodLoop as a Restaurant or NGO to manage surplus food donations and community requests." />
+  <title>Login | FoodLoop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header & Navigation Bar -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand" aria-label="FoodLoop Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+          </svg>
+        </span>
+        <span class="brand-text">Food<span class="brand-accent">Loop</span></span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        id="nav-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="donate.html" class="nav-link">Donate Food</a></li>
+          <li><a href="available-food.html" class="nav-link">Available Food</a></li>
+          <li><a href="request.html" class="nav-link">Request Food</a></li>
+          <li><a href="login.html" class="nav-link active" aria-current="page">Login</a></li>
+          <li><a href="register.html" class="nav-link">Register</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="auth-section" aria-labelledby="login-heading">
+      <div class="container auth-grid">
+        <!-- Left Info Panel -->
+        <div class="auth-intro">
+          <span class="section-tag">Welcome Back</span>
+          <h1 id="login-heading" class="auth-title">Sign In to Your FoodLoop Portal</h1>
+          <p class="auth-subtitle">
+            Log in with your Restaurant or NGO account to access your protected dashboard, track surplus meals, and coordinate redistribution in real time.
+          </p>
+
+          <div class="auth-role-highlights">
+            <div class="auth-feature-card">
+              <div class="auth-feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+                  <path d="M7 2v20" />
+                  <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+                </svg>
+              </div>
+              <div>
+                <h2>For Restaurants</h2>
+                <p>Post surplus food batches, monitor expiry alerts, and accept or reject incoming NGO requests.</p>
+              </div>
+            </div>
+
+            <div class="auth-feature-card">
+              <div class="auth-feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                  <polyline points="9 22 9 12 15 12 15 22" />
+                </svg>
+              </div>
+              <div>
+                <h2>For NGOs</h2>
+                <p>View available food prioritized by expiry, submit food requests, and track approval status.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Login Form Card -->
+        <div class="form-card auth-card">
+          <div class="form-card-header">
+            <h2>Account Login</h2>
+            <p>Enter your registered email and password to continue.</p>
+          </div>
+
+          <div id="login-notice" class="auth-info-banner" role="status" aria-live="polite" hidden></div>
+
+          <div id="login-success" class="alert-success" role="status" aria-live="polite" hidden>
+            <div class="alert-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+            </div>
+            <div class="alert-body">
+              <h3>Login Successful!</h3>
+              <p id="login-success-details"></p>
+            </div>
+          </div>
+
+          <form id="login-form" class="donation-form" novalidate>
+            <div class="auth-form-stack">
+              <div class="form-group">
+                <label for="login-email">Email Address <span class="required-mark">*</span></label>
+                <input
+                  type="email"
+                  id="login-email"
+                  name="email"
+                  placeholder="e.g., contact@greenbowl.org"
+                  autocomplete="email"
+                  required
+                />
+                <span class="field-error" id="login-email-error" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="login-password">Password <span class="required-mark">*</span></label>
+                <div class="password-input-wrap">
+                  <input
+                    type="password"
+                    id="login-password"
+                    name="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                  />
+                  <button
+                    type="button"
+                    class="password-toggle-btn"
+                    data-toggle-password="login-password"
+                    aria-label="Show password"
+                  >
+                    Show
+                  </button>
+                </div>
+                <span class="field-error" id="login-password-error" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="form-actions auth-actions">
+              <button type="submit" class="btn btn-primary btn-full">
+                Log In to Dashboard
+              </button>
+            </div>
+          </form>
+
+          <p class="auth-switch-text">
+            New to FoodLoop?
+            <a href="register.html" class="inline-green-link">Create a Restaurant or NGO account &rarr;</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Professional Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand footer-logo">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+          </span>
+          <span class="brand-text">Food<span class="brand-accent">Loop</span></span>
+        </a>
+        <p class="footer-desc">
+          A Food Redistribution System connecting surplus food sources with communities in need.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Platform</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="donate.html">Donate Food</a></li>
+          <li><a href="available-food.html">Available Food</a></li>
+          <li><a href="request.html">Request Food</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Account</h3>
+        <ul class="footer-links">
+          <li><a href="login.html">Login</a></li>
+          <li><a href="register.html">Register</a></li>
+          <li><a href="restaurant-dashboard.html">Restaurant Dashboard</a></li>
+          <li><a href="ngo-dashboard.html">NGO Dashboard</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Security</h3>
+        <ul class="footer-meta">
+          <li><strong>Passwords:</strong> Salted scrypt hash</li>
+          <li><strong>Sessions:</strong> Signed HMAC token</li>
+          <li><strong>Database:</strong> SQLite (users table)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; <span id="current-year">2026</span> FoodLoop — Food Redistribution System. All rights reserved.</p>
+        <p class="footer-tagline">Zero Waste &bull; Nourished Communities</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

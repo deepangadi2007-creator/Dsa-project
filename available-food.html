@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Browse available surplus food donations on FoodLoop and request food for local communities and NGOs." />
+  <title>Available Food | FoodLoop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header & Navigation Bar -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand" aria-label="FoodLoop Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+          </svg>
+        </span>
+        <span class="brand-text">Food<span class="brand-accent">Loop</span></span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        id="nav-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="donate.html" class="nav-link">Donate Food</a></li>
+          <li><a href="available-food.html" class="nav-link active" aria-current="page">Available Food</a></li>
+          <li><a href="request.html" class="nav-link">Request Food</a></li>
+          <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Banner -->
+    <section class="page-hero" aria-labelledby="available-page-heading">
+      <div class="container page-hero-row">
+        <div>
+          <span class="section-tag">Live Browser Listings</span>
+          <h1 id="available-page-heading" class="page-title">Available Food Donations</h1>
+          <p class="page-subtitle">
+            Browse surplus meals donated via the Donate Food page, filter by category, and request available items before they expire.
+          </p>
+        </div>
+        <div class="page-hero-actions">
+          <a href="donate.html" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            Donate Food
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search, Filter & Food Cards Section -->
+    <section class="available-section" aria-label="Available Food Listings">
+      <div class="container">
+        <!-- Toolbar: Search + Category Filter + Sort -->
+        <div class="filter-toolbar">
+          <div class="search-box">
+            <label for="food-search-input" class="sr-only">Search food by name</label>
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input
+              type="search"
+              id="food-search-input"
+              placeholder="Search food by name (e.g., Pulao, Snacks, Fruits)..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="filter-controls">
+            <div class="category-filters" role="group" aria-label="Filter by food category">
+              <button type="button" class="filter-pill active" data-category="All">All</button>
+              <button type="button" class="filter-pill" data-category="Vegetarian">Vegetarian</button>
+              <button type="button" class="filter-pill" data-category="Non-Vegetarian">Non-Vegetarian</button>
+              <button type="button" class="filter-pill" data-category="Snacks">Snacks</button>
+              <button type="button" class="filter-pill" data-category="Fruits">Fruits</button>
+            </div>
+
+            <div class="sort-control">
+              <label for="food-sort-select" class="sr-only">Sort food donations</label>
+              <select id="food-sort-select">
+                <option value="expiry-asc">Sort: Soonest Expiry</option>
+                <option value="newest">Sort: Recently Added</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Results Summary Bar -->
+        <div class="results-bar">
+          <p id="available-results-count" class="results-count" aria-live="polite">Loading donations...</p>
+          <span class="demo-storage-note">Source: browser <code>localStorage</code> (<code>foodloop_donations</code>)</span>
+        </div>
+
+        <!-- Food Cards Grid -->
+        <div id="available-food-grid" class="food-cards-grid"></div>
+
+        <!-- Empty State Message -->
+        <div id="available-empty-state" class="empty-listings-card" hidden>
+          <div class="empty-listings-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+              <path d="M7 2v20" />
+              <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+            </svg>
+          </div>
+          <h2 id="empty-state-title">No Food Available Right Now</h2>
+          <p id="empty-state-message">
+            There are currently no food donations saved in this browser. Submit a donation to see it listed here.
+          </p>
+          <div class="empty-state-actions">
+            <a href="donate.html" class="btn btn-primary" id="empty-donate-cta">Donate Food</a>
+            <button type="button" class="btn btn-outline" id="reset-filters-btn" hidden>Reset Search &amp; Filters</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Professional Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand footer-logo">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+          </span>
+          <span class="brand-text">Food<span class="brand-accent">Loop</span></span>
+        </a>
+        <p class="footer-desc">
+          A Food Redistribution System connecting surplus food sources with communities in need,
+          designed with clean web interfaces and Data Structures &amp; Algorithms in C.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Platform</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="donate.html">Donate Food</a></li>
+          <li><a href="available-food.html">Available Food</a></li>
+          <li><a href="request.html">Request Food</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Quick Actions</h3>
+        <ul class="footer-links">
+          <li><a href="index.html#impact">Impact Statistics</a></li>
+          <li><a href="index.html#how-it-works">How It Works</a></li>
+          <li><a href="donate.html">Submit a Donation</a></li>
+          <li><a href="request.html">Request Support</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Project Info</h3>
+        <ul class="footer-meta">
+          <li><strong>System:</strong> Food Redistribution</li>
+          <li><strong>Frontend:</strong> HTML, CSS &amp; JavaScript</li>
+          <li><strong>Core Engine:</strong> C Data Structures</li>
+          <li><strong>Contact:</strong> support@foodloop.org</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; <span id="current-year">2026</span> FoodLoop — Food Redistribution System. All rights reserved.</p>
+        <p class="footer-tagline">Zero Waste &bull; Nourished Communities</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

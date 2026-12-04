@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Request surplus food on FoodLoop for community kitchens, shelters, NGOs, and individuals in need." />
+  <title>Request Food | FoodLoop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header & Navigation Bar -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand" aria-label="FoodLoop Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+          </svg>
+        </span>
+        <span class="brand-text">Food<span class="brand-accent">Loop</span></span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        id="nav-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="donate.html" class="nav-link">Donate Food</a></li>
+          <li><a href="available-food.html" class="nav-link">Available Food</a></li>
+          <li><a href="request.html" class="nav-link active" aria-current="page">Request Food</a></li>
+          <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Banner -->
+    <section class="page-hero" aria-labelledby="request-page-heading">
+      <div class="container page-hero-row">
+        <div>
+          <span class="section-tag">Community Support</span>
+          <h1 id="request-page-heading" class="page-title">Request Food Assistance</h1>
+          <p class="page-subtitle">
+            Submit a food request for your shelter, NGO, or community group, or pick directly from currently available donations.
+          </p>
+        </div>
+        <div class="page-hero-actions">
+          <a href="available-food.html" class="btn btn-outline">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            Browse Available Food
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Request Form & Sidebar Layout -->
+    <section class="donate-section">
+      <div class="container donate-layout">
+        <!-- Main Request Form Card -->
+        <div class="form-card">
+          <div class="form-card-header">
+            <h2>Food Request Details</h2>
+            <p>Fields marked with <span class="required-mark">*</span> are required to process your request.</p>
+          </div>
+
+          <!-- Success Feedback Banner -->
+          <div id="request-success" class="alert-success" role="status" aria-live="polite" hidden>
+            <div class="alert-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+            </div>
+            <div class="alert-body">
+              <h3>Food Request Submitted Successfully!</h3>
+              <p id="request-success-details"></p>
+              <div class="alert-actions">
+                <a href="available-food.html" class="alert-link">Back to Available Food &rarr;</a>
+              </div>
+            </div>
+          </div>
+
+          <form id="request-form" class="donation-form" novalidate>
+            <!-- Available Food Quick Selector -->
+            <div class="available-picker-box">
+              <div class="picker-header">
+                <label for="available-food-select">Select from Available Food Donations (Optional)</label>
+                <a href="available-food.html" class="picker-browse-link">View All Cards &rarr;</a>
+              </div>
+              <select id="available-food-select" name="selectedDonationId">
+                <option value="">Custom request (enter food details manually)</option>
+              </select>
+              <div id="selected-donation-preview" class="selected-donation-preview" hidden>
+                <div class="selected-preview-badge">Linked Available Donation</div>
+                <p id="selected-donation-summary"></p>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <!-- Requester Name -->
+              <div class="form-group">
+                <label for="req-name">Requester Name <span class="required-mark">*</span></label>
+                <input
+                  type="text"
+                  id="req-name"
+                  name="requesterName"
+                  placeholder="e.g., Rahul Verma"
+                  autocomplete="name"
+                  required
+                />
+                <span class="field-error" id="req-name-error" aria-live="polite"></span>
+              </div>
+
+              <!-- Organization Name (Optional) -->
+              <div class="form-group">
+                <label for="req-org">Organization Name <span class="optional-tag">(Optional)</span></label>
+                <input
+                  type="text"
+                  id="req-org"
+                  name="organizationName"
+                  placeholder="e.g., Hope Community Shelter"
+                  autocomplete="organization"
+                />
+                <span class="field-hint">Leave blank if requesting as an individual or volunteer.</span>
+              </div>
+
+              <!-- Contact Number -->
+              <div class="form-group">
+                <label for="req-contact">Contact Number <span class="required-mark">*</span></label>
+                <input
+                  type="tel"
+                  id="req-contact"
+                  name="contactNumber"
+                  placeholder="e.g., +91 98765 43210"
+                  autocomplete="tel"
+                  required
+                />
+                <span class="field-error" id="req-contact-error" aria-live="polite"></span>
+              </div>
+
+              <!-- Food Item Required -->
+              <div class="form-group">
+                <label for="req-food-item">Food Item Required <span class="required-mark">*</span></label>
+                <input
+                  type="text"
+                  id="req-food-item"
+                  name="foodItem"
+                  placeholder="e.g., Cooked Rice &amp; Dal / Bakery Packs"
+                  required
+                />
+                <span class="field-error" id="req-food-item-error" aria-live="polite"></span>
+              </div>
+
+              <!-- Food Category -->
+              <div class="form-group">
+                <label for="req-food-category">Food Category <span class="required-mark">*</span></label>
+                <select id="req-food-category" name="foodCategory" required>
+                  <option value="">Select a category</option>
+                  <option value="Vegetarian">Vegetarian</option>
+                  <option value="Non-Vegetarian">Non-Vegetarian</option>
+                  <option value="Snacks">Snacks</option>
+                  <option value="Fruits">Fruits</option>
+                  <option value="Any">Any / Mixed</option>
+                </select>
+                <span class="field-error" id="req-food-category-error" aria-live="polite"></span>
+              </div>
+
+              <!-- Required Quantity -->
+              <div class="form-group">
+                <label for="req-quantity">Required Quantity <span class="required-mark">*</span></label>
+                <div class="input-with-unit">
+                  <input
+                    type="number"
+                    id="req-quantity"
+                    name="requiredQuantity"
+                    min="1"
+                    step="1"
+                    placeholder="e.g., 20"
+                    required
+                  />
+                  <select id="req-quantity-unit" name="quantityUnit" aria-label="Quantity unit">
+                    <option value="Servings">Servings</option>
+                    <option value="Packets">Packets</option>
+                    <option value="Kg">Kg</option>
+                    <option value="Boxes">Boxes</option>
+                  </select>
+                </div>
+                <span class="field-error" id="req-quantity-error" aria-live="polite"></span>
+              </div>
+
+              <!-- Number of People to Feed -->
+              <div class="form-group">
+                <label for="req-people">Number of People to Feed <span class="required-mark">*</span></label>
+                <input
+                  type="number"
+                  id="req-people"
+                  name="peopleCount"
+                  min="1"
+                  step="1"
+                  placeholder="e.g., 30"
+                  required
+                />
+                <span class="field-error" id="req-people-error" aria-live="polite"></span>
+              </div>
+
+              <!-- Delivery or Pickup Location -->
+              <div class="form-group">
+                <label for="req-location">Delivery or Pickup Location <span class="required-mark">*</span></label>
+                <input
+                  type="text"
+                  id="req-location"
+                  name="location"
+                  placeholder="e.g., Indiranagar Shelter, 2nd Stage"
+                  autocomplete="street-address"
+                  required
+                />
+                <span class="field-error" id="req-location-error" aria-live="polite"></span>
+              </div>
+
+              <!-- Required Date and Time -->
+              <div class="form-group form-group-full">
+                <label for="req-datetime">Required Date &amp; Time <span class="required-mark">*</span></label>
+                <input
+                  type="datetime-local"
+                  id="req-datetime"
+                  name="requiredDateTime"
+                  required
+                />
+                <span class="field-error" id="req-datetime-error" aria-live="polite"></span>
+              </div>
+
+              <!-- Additional Information -->
+              <div class="form-group form-group-full">
+                <label for="req-notes">Additional Information</label>
+                <textarea
+                  id="req-notes"
+                  name="additionalInfo"
+                  rows="4"
+                  placeholder="Mention dietary restrictions, delivery instructions, urgency, or preferred pickup window..."
+                ></textarea>
+                <span class="field-hint">Optional: Helps coordinators match and dispatch food smoothly.</span>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-submit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                Submit Request
+              </button>
+              <button type="reset" class="btn btn-outline" id="reset-request-form">Clear Form</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Sidebar: Request Coordination & Recent Requests -->
+        <aside class="donate-sidebar" aria-label="Request Guidelines and Recent Requests">
+          <div class="info-card">
+            <h3>How Requests Are Matched</h3>
+            <ul class="guideline-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>Select an existing item from the dropdown or browse cards on <a href="available-food.html" class="inline-green-link">Available Food</a>.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>Provide accurate headcount and location so portions match community need.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>Keep your phone reachable for quick pickup or drop-off coordination.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="info-card demo-log-card">
+            <div class="demo-log-header">
+              <h3>Recent Requests</h3>
+              <span class="demo-badge">Browser Demo</span>
+            </div>
+            <p class="demo-note">
+              Saved locally in browser <code>localStorage</code> under <code>foodloop_requests</code> for frontend demonstration (C backend integration comes later).
+            </p>
+            <div id="recent-requests-list" class="recent-donations-list">
+              <p class="empty-state">No food requests submitted in this browser yet.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Professional Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand footer-logo">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+          </span>
+          <span class="brand-text">Food<span class="brand-accent">Loop</span></span>
+        </a>
+        <p class="footer-desc">
+          A Food Redistribution System connecting surplus food sources with communities in need,
+          designed with clean web interfaces and Data Structures &amp; Algorithms in C.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Platform</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="donate.html">Donate Food</a></li>
+          <li><a href="available-food.html">Available Food</a></li>
+          <li><a href="request.html">Request Food</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Quick Actions</h3>
+        <ul class="footer-links">
+          <li><a href="index.html#impact">Impact Statistics</a></li>
+          <li><a href="index.html#how-it-works">How It Works</a></li>
+          <li><a href="donate.html">Submit a Donation</a></li>
+          <li><a href="available-food.html">Browse Food</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Project Info</h3>
+        <ul class="footer-meta">
+          <li><strong>System:</strong> Food Redistribution</li>
+          <li><strong>Frontend:</strong> HTML, CSS &amp; JavaScript</li>
+          <li><strong>Core Engine:</strong> C Data Structures</li>
+          <li><strong>Contact:</strong> support@foodloop.org</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; <span id="current-year">2026</span> FoodLoop — Food Redistribution System. All rights reserved.</p>
+        <p class="footer-tagline">Zero Waste &bull; Nourished Communities</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

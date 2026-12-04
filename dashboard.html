@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FoodLoop Dashboard — Monitor live browser-stored food donations, community requests, expiry alerts, and category statistics." />
+  <title>FoodLoop Dashboard | Food Redistribution System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header & Navigation Bar -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand" aria-label="FoodLoop Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+          </svg>
+        </span>
+        <span class="brand-text">Food<span class="brand-accent">Loop</span></span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        id="nav-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="donate.html" class="nav-link">Donate Food</a></li>
+          <li><a href="available-food.html" class="nav-link">Available Food</a></li>
+          <li><a href="request.html" class="nav-link">Request Food</a></li>
+          <li><a href="dashboard.html" class="nav-link active" aria-current="page">Dashboard</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Dashboard Page Header -->
+    <section class="page-hero" aria-labelledby="dashboard-heading">
+      <div class="container page-hero-row">
+        <div>
+          <span class="section-tag">Operations Overview</span>
+          <h1 id="dashboard-heading" class="page-title">FoodLoop Dashboard</h1>
+          <p class="page-subtitle">
+            Live overview of food donations, availability, community requests, expiry alerts, and category breakdown from browser <code>localStorage</code>.
+          </p>
+        </div>
+        <div class="dashboard-hero-actions">
+          <button type="button" class="btn btn-outline" id="dashboard-refresh-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10" />
+              <polyline points="1 20 1 14 7 14" />
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+            </svg>
+            Refresh Data
+          </button>
+          <a href="donate.html" class="btn btn-primary">+ New Donation</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Dashboard Content -->
+    <section class="dashboard-section" aria-label="FoodLoop Statistics and Activity">
+      <div class="container">
+        <!-- Dynamic Notice Bar -->
+        <div class="dashboard-meta-bar">
+          <p class="dashboard-source-note">
+            Showing live browser data from <code>foodloop_donations</code> and <code>foodloop_requests</code> (frontend demo; C backend not connected yet).
+          </p>
+          <span class="dashboard-updated-time" id="dashboard-last-updated">Last updated: --</span>
+        </div>
+
+        <!-- 4 Summary Statistics Cards -->
+        <div class="stats-grid dashboard-stats-grid">
+          <article class="stat-card dashboard-stat-card">
+            <div class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+              </svg>
+            </div>
+            <div class="stat-value" id="stat-total-donations">0</div>
+            <h2 class="stat-label">Total Food Donations</h2>
+            <p class="stat-desc">All donation entries recorded in this browser.</p>
+          </article>
+
+          <article class="stat-card dashboard-stat-card">
+            <div class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+                <path d="M7 2v20" />
+                <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+              </svg>
+            </div>
+            <div class="stat-value" id="stat-available-items">0</div>
+            <h2 class="stat-label">Available Food Items</h2>
+            <p class="stat-desc">Non-expired batches currently open for pickup.</p>
+          </article>
+
+          <article class="stat-card dashboard-stat-card">
+            <div class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+              </svg>
+            </div>
+            <div class="stat-value" id="stat-total-requests">0</div>
+            <h2 class="stat-label">Total Food Requests</h2>
+            <p class="stat-desc">Requests submitted by shelters, NGOs, and users.</p>
+          </article>
+
+          <article class="stat-card dashboard-stat-card">
+            <div class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+            </div>
+            <div class="stat-value" id="stat-completed-requests">0</div>
+            <h2 class="stat-label">Completed Requests</h2>
+            <p class="stat-desc">Requests marked as fulfilled in the dashboard.</p>
+          </article>
+        </div>
+
+        <!-- Middle Row: Category Statistics + Expiry Alerts -->
+        <div class="dashboard-two-col">
+          <!-- Food Category Statistics -->
+          <section class="dashboard-panel" aria-labelledby="category-stats-heading">
+            <div class="panel-header">
+              <div>
+                <h2 id="category-stats-heading">Food Category Statistics</h2>
+                <p class="panel-subtitle">Distribution across donated food categories</p>
+              </div>
+              <span class="panel-badge" id="category-total-badge">0 items</span>
+            </div>
+            <div id="category-stats-list" class="category-stats-list"></div>
+          </section>
+
+          <!-- Expiry Alert Section -->
+          <section class="dashboard-panel" aria-labelledby="expiry-alerts-heading">
+            <div class="panel-header">
+              <div>
+                <h2 id="expiry-alerts-heading">Expiry Alerts</h2>
+                <p class="panel-subtitle">Available food items expiring within the next 24 hours</p>
+              </div>
+              <span class="panel-badge alert-badge" id="expiry-alert-count">0 urgent</span>
+            </div>
+            <div id="expiry-alerts-list" class="expiry-alerts-list"></div>
+          </section>
+        </div>
+
+        <!-- Data Lists Row: Recent Donations + Recent Requests -->
+        <div class="dashboard-two-col">
+          <!-- Recent Food Donations -->
+          <section class="dashboard-panel" aria-labelledby="recent-donations-heading">
+            <div class="panel-header">
+              <div>
+                <h2 id="recent-donations-heading">Recent Food Donations</h2>
+                <p class="panel-subtitle">All donations stored in <code>foodloop_donations</code></p>
+              </div>
+              <a href="available-food.html" class="panel-link">View All &rarr;</a>
+            </div>
+            <div id="dashboard-donations-list" class="dashboard-records-list"></div>
+          </section>
+
+          <!-- Recent Food Requests -->
+          <section class="dashboard-panel" aria-labelledby="recent-requests-heading">
+            <div class="panel-header">
+              <div>
+                <h2 id="recent-requests-heading">Recent Food Requests</h2>
+                <p class="panel-subtitle">All requests stored in <code>foodloop_requests</code></p>
+              </div>
+              <a href="request.html" class="panel-link">+ Request Food</a>
+            </div>
+            <div id="dashboard-requests-list" class="dashboard-records-list"></div>
+          </section>
+        </div>
+
+        <!-- Bottom Row: Recent Activity Timeline -->
+        <section class="dashboard-panel" aria-labelledby="recent-activity-heading">
+          <div class="panel-header">
+            <div>
+              <h2 id="recent-activity-heading">Recent Activity</h2>
+              <p class="panel-subtitle">Chronological log of donations, requests, and completions</p>
+            </div>
+            <span class="panel-badge" id="activity-count-badge">0 events</span>
+          </div>
+          <div id="dashboard-activity-list" class="activity-timeline"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Professional Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand footer-logo">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+          </span>
+          <span class="brand-text">Food<span class="brand-accent">Loop</span></span>
+        </a>
+        <p class="footer-desc">
+          A Food Redistribution System connecting surplus food sources with communities in need,
+          designed with clean web interfaces and Data Structures &amp; Algorithms in C.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Platform</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="donate.html">Donate Food</a></li>
+          <li><a href="available-food.html">Available Food</a></li>
+          <li><a href="request.html">Request Food</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Quick Actions</h3>
+        <ul class="footer-links">
+          <li><a href="donate.html">Submit a Donation</a></li>
+          <li><a href="available-food.html">Browse Food</a></li>
+          <li><a href="request.html">Submit a Request</a></li>
+          <li><a href="index.html#how-it-works">How It Works</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Project Info</h3>
+        <ul class="footer-meta">
+          <li><strong>System:</strong> Food Redistribution</li>
+          <li><strong>Frontend:</strong> HTML, CSS &amp; JavaScript</li>
+          <li><strong>Core Engine:</strong> C Data Structures</li>
+          <li><strong>Contact:</strong> support@foodloop.org</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; <span id="current-year">2026</span> FoodLoop — Food Redistribution System. All rights reserved.</p>
+        <p class="footer-tagline">Zero Waste &bull; Nourished Communities</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
